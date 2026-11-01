@@ -9,14 +9,14 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/pillars1"
-        android:roundIcon="@drawable/pillars1"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.PillarBaseDisplayerApp"
         tools:targetApi="31">
         <activity
             android:name=".MainActivity"
+            android:resizeableActivity="true"
             android:screenOrientation="portrait"
             android:exported="true"
             android:theme="@style/Theme.PillarBaseDisplayerApp">
