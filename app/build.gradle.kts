@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.david.giczi.pillarbasedisplayerapp"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.david.giczi.pillarbasedisplayerapp"
@@ -35,7 +35,7 @@ android {
 }
 
 dependencies {
-    implementation(files("libs\\ToWGS.jar"))
+    implementation(files("libs/ToWGS.jar"))
     annotationProcessor("androidx.room:room-compiler:2.6.1")
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.appcompat:appcompat:1.6.1")
