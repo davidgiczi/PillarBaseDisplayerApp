@@ -65,6 +65,7 @@ import com.david.giczi.pillarbasedisplayerapp.service.Point;
 import com.david.giczi.pillarbasedisplayerapp.utils.AppExceptionHandler;
 import com.david.giczi.pillarbasedisplayerapp.utils.EOV;
 import com.david.giczi.pillarbasedisplayerapp.utils.PillarBaseComparator;
+import com.david.giczi.pillarbasedisplayerapp.utils.PointIdType;
 import com.david.giczi.pillarbasedisplayerapp.utils.WGS84;
 
 import java.io.BufferedReader;
@@ -100,8 +101,11 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     private float[] geomagneticValues = new float[3];
     private static final int REQUEST_LOCATION = 1;
     public ActivityMainBinding binding;
+    public PointIdType stkPointIdType;
+    public String stkPointIdValue;
     public static Menu MENU;
     public static List<String> BASE_DATA;
+    public List<Point> STK_DATA;
     public static final String[] BASE_TYPE = {"#WeightBase", "#PlateBase"};
     public static boolean IS_WEIGHT_BASE = true;
     public static int PAGE_COUNTER;
@@ -113,7 +117,8 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     public PillarBaseParamsService service;
     private static float northPoleDirection;
     private int previousPillarDistance;
-    private ActivityResultLauncher<String[]> openMultipleDocsLauncher;
+    private ActivityResultLauncher<String[]> openBaseDataLauncher;
+    private ActivityResultLauncher<String[]> openSTKDataLauncher;
     private Spinner openingProjectSpinner;
     private Spinner openingStatisticsSpinner;
     public static PillarLocationCalculator calcPillarLocationData;
@@ -133,13 +138,29 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         PAGE_COUNTER = 0;
         BASE_DATA = new ArrayList<>();
-        openMultipleDocsLauncher =  registerForActivityResult(
+        openBaseDataLauncher =  registerForActivityResult(
                 new ActivityResultContracts.OpenMultipleDocuments(),
                 (uriList) -> {
                     if( uriList.isEmpty() ){
                         return;
                     }
                     inputBaseDataDialog(uriList);
+                }
+        );
+        openSTKDataLauncher =  registerForActivityResult(
+                new ActivityResultContracts.OpenMultipleDocuments(),
+                (uriList) -> {
+                    if( uriList.isEmpty() ){
+                        return;
+                    }
+                   readSTKFiles(uriList);
+                    if( STK_DATA.isEmpty() ){
+                        Toast.makeText(MainActivity.this,
+                                "Kitűzési adatok nem olvashatók.", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    Navigation.findNavController(this, R.id.nav_host_fragment_content_main)
+                            .navigate(R.id.action_DataFragment_to_ControlledStkPointFragment);
                 }
         );
        /* if( ContextCompat
@@ -346,6 +367,9 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             IS_WEIGHT_BASE = false;
             FIND_POINT_INDEX = null;
         }
+        else if( id == R.id.controlling_stk_option ){
+            popupControllingStkOptionWindow();
+        }
         else if( id == R.id.control_point ){
             popupControlPointInputDataWindow();
         }
@@ -373,6 +397,65 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             return super.onOptionsItemSelected(item);
     }
 
+    public void popupControllingStkOptionWindow() {
+        @SuppressLint("InflateParams") ViewGroup container = (ViewGroup) getLayoutInflater().inflate(R.layout.fragment_option_controlling_stk, null);
+        PopupWindow controllingStkOptionWindow = new PopupWindow(container, 1000, 700, true);
+        controllingStkOptionWindow.showAtLocation(binding.getRoot(), Gravity.CENTER, 0, -400);
+        EditText identifierField = container.findViewById(R.id.control_point_id_identifier_field);
+        identifierField.setEnabled(false);
+        List<String> options = Arrays.asList("Pontszám", "Pontszám prefix", "Pontszám postfix");
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                R.layout.fragment_for_spinners, options);
+        Spinner stkOptionSpinner = container.findViewById(R.id.controlling_stk_option_spinner);
+        stkOptionSpinner.setAdapter(adapter);
+        stkOptionSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+           @Override
+           public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+               String selectedItem = stkOptionSpinner.getSelectedItem().toString();
+               identifierField.setEnabled(true);
+               identifierField.setText(null);
+               if( selectedItem.equals(options.get(1)) ){
+                   identifierField.setHint("Prefix értéke");
+               } else if ( selectedItem.equals(options.get(2)) ) {
+                   identifierField.setHint("Postfix értéke");
+               }
+               else{
+                   identifierField.setHint(null);
+                   identifierField.setEnabled(false);
+               }
+           }
+
+           @Override
+           public void onNothingSelected(AdapterView<?> adapterView) {
+
+           }
+       });
+        Button openingButton = container.findViewById(R.id.opening_button);
+        openingButton.setOnClickListener( o -> {
+            if( stkOptionSpinner.getSelectedItemPosition() != 0 &&
+                    identifierField.getText().toString().isEmpty() ){
+                Toast.makeText(this, "Prefix/Postfix megadása szükséges.",
+                        Toast.LENGTH_LONG).show();
+                return;
+            }
+            controllingStkOptionWindow.dismiss();
+            switch ( stkOptionSpinner.getSelectedItemPosition() ){
+                case 0:
+                    stkPointIdType = PointIdType.PURE_ID;
+                    break;
+                case 1:
+                    stkPointIdType = PointIdType.PREFIX;
+                    stkPointIdValue = identifierField.getText().toString();
+                    break;
+                case 2:
+                    stkPointIdType = PointIdType.POSTFIX;
+                    stkPointIdValue = identifierField.getText().toString();
+                    break;
+                default:
+            }
+            openSTKDataFiles();
+        });
+    }
     public void popupProjectOpenWindow() {
         @SuppressLint("InflateParams") ViewGroup container = (ViewGroup) getLayoutInflater().inflate(R.layout.fragment_open_project, null);
         PopupWindow openingProjectWindow = new PopupWindow(container, 1000, 700, true);
@@ -686,7 +769,10 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     }
 
     private void openPillarBaseDataFiles() {
-        openMultipleDocsLauncher.launch(new String[]{"*/*"});
+        openBaseDataLauncher.launch(new String[]{"*/*"});
+    }
+    private void openSTKDataFiles() {
+        openSTKDataLauncher.launch(new String[]{"*/*"});
     }
     private void inputBaseDataDialog(List<Uri> uriList) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -739,6 +825,39 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             }
         }
         return numberOfInputFiles;
+    }
+
+    private void readSTKFiles(List<Uri> uriList){
+        STK_DATA = new ArrayList<>();
+        String[] delimiters = {",", ";", "\\s+"};
+        for (Uri uri : uriList) {
+
+            String fileName = Objects.requireNonNull
+                    (uri.getPath()).substring(uri.getPath().lastIndexOf("/") + 1);
+
+            try (InputStream inputStream = getContentResolver().openInputStream(uri);
+                 BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
+                String line;
+                String[] inputData;
+
+                while ((line = reader.readLine()) != null) {
+                    for (String delimiter : delimiters) {
+                        inputData = line.split(delimiter);
+                        if( inputData.length > 1){
+                            Point stkPoint =
+                                    new Point(inputData[0],
+                                            Double.parseDouble(inputData[1]),
+                                            Double.parseDouble(inputData[2]));
+                            STK_DATA.add(stkPoint);
+                        }
+                    }
+                }
+
+            } catch (Exception e) {
+                Toast.makeText(this,  "\"" + fileName + "\"" + " fájl beolvasása sikertelen.",
+                        Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private void popupChartForProjectWindow(String projectName, int numberOfBase){
@@ -1073,6 +1192,9 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                 MENU.findItem(R.id.weight_base).setTitle(R.string.weight_base_option);
                 MENU.findItem(R.id.plate_base).setTitle(R.string.ticked_plate_base_option);
             }
+
+            MENU.findItem(R.id.controlling_stk_option).setEnabled(true);
+
         Toast.makeText(this, "Alap adatai sikeresen beolvasva.",
                 Toast.LENGTH_LONG).show();
             TextView title = findViewById(R.id.baseNameTitle);
@@ -1130,7 +1252,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     private void gotoNextFragment(){
         NavController navController =
                 Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
-            switch (PAGE_COUNTER % 5){
+            switch (PAGE_COUNTER % 6){
                 case 0 :
                     navController.navigate(R.id.action_StartFragment_to_MeasDataFragment);
                     break;
@@ -1145,6 +1267,9 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                     break;
                 case 4 :
                     navController.navigate(R.id.action_BaseFragment_to_StartFragment);
+                    break;
+                case 5 :
+                    navController.navigate(R.id.action_ControlledStkPointFragment_to_DataFragment);
                     break;
             }
     }
@@ -1249,7 +1374,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     private void gotoDataFragment(){
         NavController navController =
                 Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
-        switch (PAGE_COUNTER % 5){
+        switch (PAGE_COUNTER % 6){
             case 0 :
                 navController.navigate(R.id.action_StartFragment_to_DataFragment);
                 break;
@@ -1265,13 +1390,17 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             case 4 :
                 navController.navigate(R.id.action_BaseFragment_to_DataFragment);
                 break;
+            case 5 :
+                navController.navigate(R.id.action_ControlledStkPointFragment_to_DataFragment);
+                break;
+
         }
     }
 
     private void gotoDataFragmentForCalcDistanceBetweenPillarLegs(){
         NavController navController =
                 Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
-        switch (PAGE_COUNTER % 5){
+        switch (PAGE_COUNTER % 6){
             case 0 :
                 navController.navigate(R.id.action_StartFragment_to_DataFragment);
                 break;
@@ -1283,6 +1412,9 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                 break;
             case 4 :
                 navController.navigate(R.id.action_BaseFragment_to_DataFragment);
+                break;
+            case 5 :
+                navController.navigate(R.id.action_ControlledStkPointFragment_to_DataFragment);
                 break;
         }
 
@@ -1532,4 +1664,5 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                 + (9 < Math.abs(min) ? Math.abs(min) : "0" + Math.abs(min)) + "' "
                 + (9 < Math.abs(sec) ? Math.abs(sec) : "0" + Math.abs(sec)) + "\"";
     }
+
 }

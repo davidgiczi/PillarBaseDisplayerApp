@@ -41,6 +41,9 @@ public class PillarDataFragment extends Fragment {
                     .setHint(R.string.distance_from_side_of_hole_of_base_parallel);
         }
         displayInputData();
+        if( MainActivity.PAGE_COUNTER == 5 ){
+            MainActivity.MENU.findItem(R.id.controlling_stk_option).setEnabled(true);
+        }
         MainActivity.PAGE_COUNTER = 2;
         MainActivity.MENU.findItem(R.id.weight_base).setEnabled(true);
         MainActivity.MENU.findItem(R.id.plate_base).setEnabled(true);

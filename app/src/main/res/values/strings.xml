@@ -72,4 +72,6 @@
     <string name="ordinate">Ordináta [m]</string>
     <string name="control_point">Kontroll pont</string>
     <string name="control_point_id">Azonosító</string>
+    <string name="controlling_stk">Kitűzés vizsgálata</string>
+    <string name="opening">Megnyit</string>
 </resources>

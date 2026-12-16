@@ -40,6 +40,12 @@
             android:title="@string/control_point"
             app:showAsAction="never" />
         <item
+            android:id="@+id/controlling_stk_option"
+            android:orderInCategory="100"
+            android:title="@string/controlling_stk"
+            android:enabled="false"
+            app:showAsAction="never" />
+        <item
             android:id="@+id/calc_foot_distance"
             android:orderInCategory="100"
             android:title="@string/calc_foot_distance_option"

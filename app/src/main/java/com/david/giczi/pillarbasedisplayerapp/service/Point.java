@@ -46,7 +46,6 @@ public class Point {
 		this.y_coord = y_coord;
 	}
 
-
 	public String writePointForRTK() {
 		return this.pointID + "," + this.x_coord + "," + this.y_coord + ",0";
 	}

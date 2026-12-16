@@ -41,6 +41,9 @@
         <action
             android:id="@+id/action_DataFragment_to_StartFragment"
             app:destination="@id/StartFragment" />
+        <action
+            android:id="@+id/action_DataFragment_to_ControlledStkPointFragment"
+            app:destination="@id/ControlledStkPointFragment" />
     </fragment>
     <fragment
         android:id="@+id/CoordsFragment"
@@ -66,4 +69,15 @@
             android:id="@+id/action_BaseFragment_to_DataFragment"
             app:destination="@id/DataFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/ControlledStkPointFragment"
+        android:name="com.david.giczi.pillarbasedisplayerapp.fragments.ControlledStkPointFragment"
+        android:label="@string/project_file_name_label"
+        tools:layout="@layout/fragment_controlled_stk_point" >
+        <action
+            android:id="@+id/action_ControlledStkPointFragment_to_DataFragment"
+            app:destination="@id/DataFragment" />
+    </fragment>
+
 </navigation>
