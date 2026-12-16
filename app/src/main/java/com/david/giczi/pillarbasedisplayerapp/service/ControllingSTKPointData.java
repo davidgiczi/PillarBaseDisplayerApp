@@ -1,12 +1,81 @@
 package com.david.giczi.pillarbasedisplayerapp.service;
 import com.david.giczi.pillarbasedisplayerapp.MainActivity;
+import com.david.giczi.pillarbasedisplayerapp.utils.PointIdType;
+
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class ControllingSTKPointData {
 
+    public List<STKPoint> parsedDataList;
+    public double valueE;
+    private final PointIdType stkPointIdType;
+    private final String stkPointIdValue;
 
-    public ControllingSTKPointData() {
+    public ControllingSTKPointData(PointIdType stkPointIdType, String stkPointIdValue) throws Exception {
+        this.stkPointIdType = stkPointIdType;
+        this. stkPointIdValue = stkPointIdValue;
         calcPillarBaseCoordinates();
+        parseInputAndTheoreticalSTKData();
+        Collections.sort(parsedDataList);
+    }
+
+    private void parseInputAndTheoreticalSTKData() throws Exception {
+        parsedDataList = new ArrayList<>();
+        for (Point pillarBasePoint : MainActivity.PILLAR_BASE_COORDINATES) {
+             for (Point stkPoint : MainActivity.STK_POINT_LIST) {
+                    if( getPointIdentifier(pillarBasePoint.getPointID()).equals(stkPoint.getPointID()) ){
+               parsedDataList.add(new STKPoint(pillarBasePoint, stkPoint));
+       }
+    }
+ }
+        if( parsedDataList.isEmpty() ){
+            throw new Exception();
+        }
+    }
+
+    public String getLinearDifferenceData(STKPoint point) {
+        AzimuthAndDistance centerToDesignPoint =
+                new AzimuthAndDistance(MainActivity.PILLAR_BASE_COORDINATES.get(0), point.getTeoPoint());
+        AzimuthAndDistance centerToSTKPoint =
+                new AzimuthAndDistance(MainActivity.PILLAR_BASE_COORDINATES.get(0), point.getStkPoint());
+        if( Double.isNaN(centerToSTKPoint.calcAzimuth()) ) {
+            return "0\"\t0.0cm";
+        }
+        double deltaAzimuthInSec = 3600 * Math.toDegrees(centerToDesignPoint.calcAzimuth() - centerToSTKPoint.calcAzimuth());
+        double E = 100 * centerToDesignPoint.calcDistance() * deltaAzimuthInSec / (3600 * 180 / Math.PI);
+        valueE = (int) (10 * E) / 10.0;
+        return	(deltaAzimuthInSec > 0 ? "+" : "") + (int) deltaAzimuthInSec + "\"\t" +
+                (deltaAzimuthInSec > 0 ? "+" : "") + valueE + "cm";
+    }
+
+    public String getDeltaDistanceData(STKPoint point){
+        AzimuthAndDistance centerToDesignPoint =
+                new AzimuthAndDistance(MainActivity.PILLAR_BASE_COORDINATES.get(0), point.getTeoPoint());
+        AzimuthAndDistance centerToSTKPoint =
+                new AzimuthAndDistance(MainActivity.PILLAR_BASE_COORDINATES.get(0), point.getStkPoint());
+        if( Double.isNaN(centerToSTKPoint.calcAzimuth()) ) {
+            return "0.0m";
+        }
+        return new DecimalFormat("0.000m")
+                .format(centerToDesignPoint.calcDistance() - centerToSTKPoint.calcDistance() )
+                .replace(",", ".");
+    }
+
+    private String getPointIdentifier(String pointNumber) {
+
+        String identifier = pointNumber;
+
+        if( stkPointIdType == PointIdType.PREFIX) {
+            identifier = stkPointIdValue + identifier;
+        }
+        else if( stkPointIdType == PointIdType.POSTFIX) {
+            identifier = identifier + stkPointIdValue;
+        }
+
+        return identifier;
     }
 
     private void calcPillarBaseCoordinates(){

@@ -105,7 +105,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     public String stkPointIdValue;
     public static Menu MENU;
     public static List<String> BASE_DATA;
-    public List<Point> STK_DATA;
+    public static List<Point> STK_POINT_LIST;
     public static final String[] BASE_TYPE = {"#WeightBase", "#PlateBase"};
     public static boolean IS_WEIGHT_BASE = true;
     public static int PAGE_COUNTER;
@@ -154,7 +154,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                         return;
                     }
                    readSTKFiles(uriList);
-                    if( STK_DATA.isEmpty() ){
+                    if( STK_POINT_LIST.isEmpty() ){
                         Toast.makeText(MainActivity.this,
                                 "Kitűzési adatok nem olvashatók.", Toast.LENGTH_SHORT).show();
                         return;
@@ -828,7 +828,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     }
 
     private void readSTKFiles(List<Uri> uriList){
-        STK_DATA = new ArrayList<>();
+        STK_POINT_LIST = new ArrayList<>();
         String[] delimiters = {",", ";", "\\s+"};
         for (Uri uri : uriList) {
 
@@ -842,13 +842,13 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
 
                 while ((line = reader.readLine()) != null) {
                     for (String delimiter : delimiters) {
-                        inputData = line.split(delimiter);
+                        inputData = line.trim().split(delimiter);
                         if( inputData.length > 1){
                             Point stkPoint =
                                     new Point(inputData[0],
                                             Double.parseDouble(inputData[1]),
                                             Double.parseDouble(inputData[2]));
-                            STK_DATA.add(stkPoint);
+                            STK_POINT_LIST.add(stkPoint);
                         }
                     }
                 }
