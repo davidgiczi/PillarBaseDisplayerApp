@@ -71,6 +71,7 @@ public class PillarBaseFragment extends Fragment {
         fragmentBaseBinding.drawingBase.setImageBitmap(bitmap);
         setFindPointValue();
         MainActivity.PAGE_COUNTER = 4;
+        MainActivity.MENU.findItem(R.id.controlling_stk_option).setEnabled(false);
         Point center = new Point(MainActivity.BASE_DATA.get(1),
                 Double.parseDouble(MainActivity.BASE_DATA.get(2)),
                 Double.parseDouble(MainActivity.BASE_DATA.get(3)));

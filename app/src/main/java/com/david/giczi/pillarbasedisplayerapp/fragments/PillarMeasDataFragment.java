@@ -34,6 +34,7 @@ public class PillarMeasDataFragment extends Fragment {
         MainActivity.PAGE_COUNTER = 1;
         MainActivity.MENU.findItem(R.id.start_stop_gps).setEnabled(false);
         MainActivity.MENU.findItem(R.id.save_pillar_center).setEnabled(false);
+        MainActivity.MENU.findItem(R.id.controlling_stk_option).setEnabled(false);
         fragmentMeasDataBinding.btnSend.setOnClickListener(v -> {
         MainActivity.calcPillarLocationData = new PillarLocationCalculator();
         MainActivity.calcPillarLocationData.setAbscissa_distance(fragmentMeasDataBinding.abscissaDistanceOfNewPillar.getText().toString());

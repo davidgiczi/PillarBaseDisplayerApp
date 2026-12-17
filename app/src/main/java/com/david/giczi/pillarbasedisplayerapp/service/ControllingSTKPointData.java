@@ -14,7 +14,7 @@ public class ControllingSTKPointData {
     private final PointIdType stkPointIdType;
     private final String stkPointIdValue;
 
-    public ControllingSTKPointData(PointIdType stkPointIdType, String stkPointIdValue) throws Exception {
+    public ControllingSTKPointData(PointIdType stkPointIdType, String stkPointIdValue)  {
         this.stkPointIdType = stkPointIdType;
         this. stkPointIdValue = stkPointIdValue;
         calcPillarBaseCoordinates();
@@ -22,7 +22,7 @@ public class ControllingSTKPointData {
         Collections.sort(parsedDataList);
     }
 
-    private void parseInputAndTheoreticalSTKData() throws Exception {
+    private void parseInputAndTheoreticalSTKData() throws NumberFormatException {
         parsedDataList = new ArrayList<>();
         for (Point pillarBasePoint : MainActivity.PILLAR_BASE_COORDINATES) {
              for (Point stkPoint : MainActivity.STK_POINT_LIST) {
@@ -32,7 +32,7 @@ public class ControllingSTKPointData {
     }
  }
         if( parsedDataList.isEmpty() ){
-            throw new Exception();
+            throw new NumberFormatException();
         }
     }
 
@@ -47,7 +47,7 @@ public class ControllingSTKPointData {
         double deltaAzimuthInSec = 3600 * Math.toDegrees(centerToDesignPoint.calcAzimuth() - centerToSTKPoint.calcAzimuth());
         double E = 100 * centerToDesignPoint.calcDistance() * deltaAzimuthInSec / (3600 * 180 / Math.PI);
         valueE = (int) (10 * E) / 10.0;
-        return	(deltaAzimuthInSec > 0 ? "+" : "") + (int) deltaAzimuthInSec + "\"\t" +
+        return (deltaAzimuthInSec > 0 ? "+" : "") + (int) deltaAzimuthInSec + "\" " +
                 (deltaAzimuthInSec > 0 ? "+" : "") + valueE + "cm";
     }
 

@@ -445,14 +445,15 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                     break;
                 case 1:
                     stkPointIdType = PointIdType.PREFIX;
-                    stkPointIdValue = identifierField.getText().toString();
+                    stkPointIdValue = identifierField.getText().toString().trim();
                     break;
                 case 2:
                     stkPointIdType = PointIdType.POSTFIX;
-                    stkPointIdValue = identifierField.getText().toString();
+                    stkPointIdValue = identifierField.getText().toString().trim();
                     break;
                 default:
             }
+            getDataFromDataFragment();
             openSTKDataFiles();
         });
     }
@@ -1383,6 +1384,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                 break;
             case 2 :
                 navController.navigate(R.id.action_DataFragment_to_StartFragment);
+                MENU.findItem(R.id.controlling_stk_option).setEnabled(false);
                 break;
             case 3 :
                 navController.navigate(R.id.action_CoordsFragment_to_DataFragment);

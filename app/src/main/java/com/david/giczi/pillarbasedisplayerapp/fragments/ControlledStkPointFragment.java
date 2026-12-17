@@ -3,6 +3,7 @@ package com.david.giczi.pillarbasedisplayerapp.fragments;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,7 +34,9 @@ public class ControlledStkPointFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater,
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        this.fragmentControlledStkPointBinding = FragmentControlledStkPointBinding.inflate(inflater, container, false);
+        this.fragmentControlledStkPointBinding =
+                FragmentControlledStkPointBinding.inflate(inflater, container, false);
+
             MainActivity.MENU.findItem(R.id.controlling_stk_option).setEnabled(false);
             MainActivity.PAGE_COUNTER = 5;
          try {
@@ -44,7 +47,9 @@ public class ControlledStkPointFragment extends Fragment {
              Toast.makeText(requireActivity(), "Az elméleti és a kitűzött pontok nem párosíthatók.",
                      Toast.LENGTH_LONG).show();
              Navigation.findNavController(requireActivity(), R.id.nav_host_fragment_content_main)
-             .navigate(R.id.action_ControlledStkPointFragment_to_DataFragment);;
+             .navigate(R.id.action_ControlledStkPointFragment_to_DataFragment);
+
+             return fragmentControlledStkPointBinding.getRoot();
          }
          displaySTKData();
         return fragmentControlledStkPointBinding.getRoot();
@@ -54,36 +59,37 @@ public class ControlledStkPointFragment extends Fragment {
         for (STKPoint stkPoint : controlling.parsedDataList) {
             LinearLayout stkData = new LinearLayout(getContext());
             stkData.setOrientation(LinearLayout.HORIZONTAL);
-            stkData.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+            stkData.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
             TextView pointId = new TextView(getContext());
             pointId.setTextColor(Color.BLACK);
             pointId.setTextSize(20F);
             pointId.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
-            pointId.setMinWidth(300);
+            pointId.setWidth(300);
             pointId.setPadding(80, 20, 10, 20);
             pointId.setText(stkPoint.getTeoPoint().getPointID());
             stkData.addView(pointId);
             TextView deltaDistance = new TextView(getContext());
-            deltaDistance.setTextColor(ContextCompat.getColor(requireContext(), R.color.orange_yellow));
+            deltaDistance.setTextColor(Color.BLACK);
             deltaDistance.setTextSize(20F);
             deltaDistance.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
-            deltaDistance.setMinWidth(300);
+            deltaDistance.setWidth(300);
             deltaDistance.setPadding(80, 20, 10, 20);
             deltaDistance.setText(controlling.getDeltaDistanceData(stkPoint));
             stkData.addView(deltaDistance);
             TextView linearDifference = new TextView(getContext());
+            linearDifference.setTextSize(20F);
+            linearDifference.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
+            linearDifference.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            linearDifference.setWidth(400);
+            linearDifference.setPadding(0, 20, 0, 20);
+            linearDifference.setText(controlling.getLinearDifferenceData(stkPoint));
             if(Math.abs(controlling.valueE) < 0.4){
                 linearDifference.setTextColor(ContextCompat.getColor(requireContext(), R.color.green));
             }
             else{
                 linearDifference.setTextColor(Color.RED);
             }
-            linearDifference.setTextSize(20F);
-            linearDifference.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
-            linearDifference.setMinWidth(300);
-            linearDifference.setPadding(80, 20, 10, 20);
-            linearDifference.setText(controlling.getLinearDifferenceData(stkPoint));
             stkData.addView(linearDifference);
             fragmentControlledStkPointBinding.controlledPointStore.addView(stkData);
         }

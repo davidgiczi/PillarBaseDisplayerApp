@@ -64,6 +64,7 @@ public class PillarCoordsFragment extends Fragment {
         MainActivity.MENU.findItem(R.id.plate_base).setEnabled(false);
         MainActivity.MENU.findItem(R.id.start_stop_gps).setEnabled(true);
         MainActivity.MENU.findItem(R.id.save_pillar_center).setEnabled(true);
+        MainActivity.MENU.findItem(R.id.controlling_stk_option).setEnabled(false);
         if( MainActivity.IS_SAVE_RTK_FILE ){
            saveProjectFileForRTK();
         }
