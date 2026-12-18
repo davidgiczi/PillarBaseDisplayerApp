@@ -1,8 +1,10 @@
 package com.david.giczi.pillarbasedisplayerapp.fragments;
 
 
+
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -27,6 +29,7 @@ public class StartFragment extends Fragment {
     ) {
         fragmentStartBinding = FragmentStartBinding.inflate(inflater, container,false);
         addBackgroundImage();
+
         MainActivity.PAGE_COUNTER = 0;
         if( MainActivity.northPoleWindow != null ){
             MainActivity.northPoleWindow.dismiss();
@@ -34,6 +37,7 @@ public class StartFragment extends Fragment {
         if( MainActivity.gpsDataWindow != null ){
             MainActivity.gpsDataWindow.dismiss();
         }
+
         return fragmentStartBinding.getRoot();
     }
 
@@ -60,6 +64,12 @@ public class StartFragment extends Fragment {
                 backgroundImage  = AppCompatResources.getDrawable(requireContext(), R.drawable.pillars3);
         }
         fragmentStartBinding.startPage.setBackground(backgroundImage);
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
+        float screenWidthDp = metrics.widthPixels / metrics.density;
+        if( screenWidthDp > 600 ){
+        fragmentStartBinding.startPage
+                .setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 2300));
+        }
     }
 
 }

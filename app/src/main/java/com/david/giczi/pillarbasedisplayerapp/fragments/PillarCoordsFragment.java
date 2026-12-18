@@ -159,7 +159,7 @@ public class PillarCoordsFragment extends Fragment {
             pointId.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
             pointId.setMinWidth(300);
             pointId.setId(MainActivity.PILLAR_BASE_COORDINATES.indexOf(pillarBaseCoordinate));
-            pointId.setPadding(80, 20, 10, 20 );
+            pointId.setPadding(10, 20, 10, 10 );
             pointId.setOnClickListener(v -> {
 
                 if( startPoint == null ){
@@ -214,7 +214,7 @@ public class PillarCoordsFragment extends Fragment {
             pointCoordinates.setTextSize(20F);
             pointCoordinates.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
             pointCoordinates.setText(pillarBaseCoordinate.toString());
-            pointCoordinates.setPadding(30, 20, 10, 10 );
+            pointCoordinates.setPadding(10, 20, 10, 10 );
             pointCoordinates.setTextIsSelectable(true);
             pointCoordinates.setMinWidth(500);
             row.addView(pointId);

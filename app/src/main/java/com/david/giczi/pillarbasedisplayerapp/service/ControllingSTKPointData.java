@@ -41,8 +41,8 @@ public class ControllingSTKPointData {
                 new AzimuthAndDistance(MainActivity.PILLAR_BASE_COORDINATES.get(0), point.getTeoPoint());
         AzimuthAndDistance centerToSTKPoint =
                 new AzimuthAndDistance(MainActivity.PILLAR_BASE_COORDINATES.get(0), point.getStkPoint());
-        if( Double.isNaN(centerToSTKPoint.calcAzimuth()) ) {
-            return "0\"\t0.0cm";
+        if( Double.isNaN(centerToDesignPoint.calcAzimuth()) ) {
+            return "0\" 0.0cm";
         }
         double deltaAzimuthInSec = 3600 * Math.toDegrees(centerToDesignPoint.calcAzimuth() - centerToSTKPoint.calcAzimuth());
         double E = 100 * centerToDesignPoint.calcDistance() * deltaAzimuthInSec / (3600 * 180 / Math.PI);
@@ -56,11 +56,11 @@ public class ControllingSTKPointData {
                 new AzimuthAndDistance(MainActivity.PILLAR_BASE_COORDINATES.get(0), point.getTeoPoint());
         AzimuthAndDistance centerToSTKPoint =
                 new AzimuthAndDistance(MainActivity.PILLAR_BASE_COORDINATES.get(0), point.getStkPoint());
-        if( Double.isNaN(centerToSTKPoint.calcAzimuth()) ) {
-            return "0.0m";
+        DecimalFormat df = new DecimalFormat("0.000m");
+        if( Double.isNaN(centerToDesignPoint.calcAzimuth()) ) {
+            return df.format(centerToSTKPoint.calcDistance());
         }
-        return new DecimalFormat("0.000m")
-                .format(centerToDesignPoint.calcDistance() - centerToSTKPoint.calcDistance() )
+        return df.format(centerToDesignPoint.calcDistance() - centerToSTKPoint.calcDistance() )
                 .replace(",", ".");
     }
 

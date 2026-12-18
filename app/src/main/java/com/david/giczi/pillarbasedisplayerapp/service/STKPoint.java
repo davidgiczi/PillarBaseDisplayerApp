@@ -22,7 +22,9 @@ public class STKPoint implements Comparable<STKPoint> {
     }
 
     public void setPointId(String pointId) {
-        this.id = Integer.parseInt(pointId.split("_")[1]);
+        String[] pointData = pointId.split("_");
+        this.id = pointData.length > 1 ?
+                Integer.parseInt(pointData[1]) : 0;
     }
 
     @Override

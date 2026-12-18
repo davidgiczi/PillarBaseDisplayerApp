@@ -9,7 +9,8 @@
     android:id="@+id/data_store"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:gravity="center_horizontal">
 
 </LinearLayout>
 </androidx.core.widget.NestedScrollView>

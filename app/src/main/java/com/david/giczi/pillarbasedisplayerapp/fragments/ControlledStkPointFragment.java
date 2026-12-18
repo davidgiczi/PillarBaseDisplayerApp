@@ -66,7 +66,7 @@ public class ControlledStkPointFragment extends Fragment {
             pointId.setTextSize(20F);
             pointId.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
             pointId.setWidth(300);
-            pointId.setPadding(80, 20, 10, 20);
+            pointId.setPadding(10, 20, 10, 20);
             pointId.setText(stkPoint.getTeoPoint().getPointID());
             stkData.addView(pointId);
             TextView deltaDistance = new TextView(getContext());
@@ -74,7 +74,7 @@ public class ControlledStkPointFragment extends Fragment {
             deltaDistance.setTextSize(20F);
             deltaDistance.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
             deltaDistance.setWidth(300);
-            deltaDistance.setPadding(80, 20, 10, 20);
+            deltaDistance.setPadding(30, 20, 10, 20);
             deltaDistance.setText(controlling.getDeltaDistanceData(stkPoint));
             stkData.addView(deltaDistance);
             TextView linearDifference = new TextView(getContext());
@@ -82,7 +82,7 @@ public class ControlledStkPointFragment extends Fragment {
             linearDifference.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
             linearDifference.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
             linearDifference.setWidth(400);
-            linearDifference.setPadding(0, 20, 0, 20);
+            linearDifference.setPadding(10, 20, 0, 20);
             linearDifference.setText(controlling.getLinearDifferenceData(stkPoint));
             if(Math.abs(controlling.valueE) < 0.4){
                 linearDifference.setTextColor(ContextCompat.getColor(requireContext(), R.color.green));

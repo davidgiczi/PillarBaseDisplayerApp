@@ -9,6 +9,8 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -189,6 +191,13 @@ public class PillarBaseFragment extends Fragment {
                 SCALE = 500F;
             }
         }
+
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
+        float screenWidthDp = metrics.widthPixels / metrics.density;
+       if( screenWidthDp > 600 ){
+           SCALE /= 2f;
+       }
+
     }
 
     private void addNorthSign(){
