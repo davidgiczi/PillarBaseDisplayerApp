@@ -74,4 +74,5 @@
     <string name="control_point_id">Azonosító</string>
     <string name="controlling_stk">Kitűzés vizsgálata</string>
     <string name="opening">Megnyit</string>
+    <string name="calculate">Számol</string>
 </resources>

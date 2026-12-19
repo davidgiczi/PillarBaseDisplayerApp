@@ -29,11 +29,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/text_calc_foot_distance" />
 
+    <LinearLayout
+        android:id="@+id/foot_distance_value_linearlayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/topDivider"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
     <EditText
         android:id="@+id/input_value_of_foot_distance"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="60dp"
         android:layout_marginTop="10dp"
         android:ems="13"
         android:fontFamily="sans-serif-light"
@@ -44,30 +54,39 @@
         android:textColor="@color/steel_gray"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/topDivider"
         tools:ignore="TouchTargetSizeCheck" />
 
     <TextView
         android:id="@+id/text_mm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="55dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:width="60dp"
+        android:gravity="start"
         android:fontFamily="sans-serif-light"
-        android:inputType="text"
         android:text="@string/millimeter"
-        android:textSize="15sp"
+        android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/input_value_of_foot_distance"
-        app:layout_constraintTop_toTopOf="parent"
         tools:ignore="TouchTargetSizeCheck" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/illesztesi_sik_linearlayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/foot_distance_value_linearlayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
 
     <EditText
         android:id="@+id/input_value_illesztesi_sik"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="60dp"
         android:layout_marginTop="10dp"
         android:ems="13"
         android:fontFamily="sans-serif-light"
@@ -78,31 +97,39 @@
         android:textColor="@color/steel_gray"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/input_value_of_foot_distance"
         tools:ignore="TouchTargetSizeCheck" />
 
     <TextView
         android:id="@+id/text_cm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:width="60dp"
+        android:gravity="start"
         android:fontFamily="sans-serif-light"
-        android:inputType="text"
         android:text="@string/centimeter"
-        android:textSize="15sp"
+        android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.515"
-        app:layout_constraintStart_toEndOf="@+id/input_value_illesztesi_sik"
-        app:layout_constraintTop_toBottomOf="@+id/text_mm"
         tools:ignore="TouchTargetSizeCheck" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/sudarasodas_linearlayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/illesztesi_sik_linearlayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <EditText
         android:id="@+id/input_value_sudarasodas"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="60dp"
         android:layout_marginTop="10dp"
         android:ems="13"
         android:fontFamily="sans-serif-light"
@@ -113,41 +140,40 @@
         android:textColor="@color/steel_gray"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/input_value_illesztesi_sik"
         tools:ignore="TouchTargetSizeCheck" />
 
     <TextView
         android:id="@+id/text_mm_m"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:width="60dp"
+        android:gravity="start"
         android:fontFamily="sans-serif-light"
-        android:inputType="text"
         android:text="@string/sudarasodas"
-        android:textSize="15sp"
+        android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintStart_toEndOf="@+id/input_value_sudarasodas"
-        app:layout_constraintTop_toBottomOf="@+id/text_cm"
         tools:ignore="TouchTargetSizeCheck" />
+
+    </LinearLayout>
 
     <Button
         android:id="@+id/btn_count"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:text="Számol"
+        android:text="@string/calculate"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/input_value_sudarasodas" />
+        app:layout_constraintTop_toBottomOf="@+id/sudarasodas_linearlayout" />
 
     <TextView
         android:id="@+id/result_foot_distance"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-light"
-        android:textSize="16dp"
+        android:textSize="16sp"
         android:textStyle="bold"
         android:textIsSelectable="true"
         android:textColor="@color/red"

@@ -21,19 +21,27 @@
         app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+    <LinearLayout
+        android:id="@+id/first_center_point_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/text_start_pillar_data"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
         android:id="@+id/foot1_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="20dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/foot1"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_start_pillar_data" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/center_foot1_y_coordinate"
@@ -50,8 +58,6 @@
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
         android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@+id/foot1_text"
-        app:layout_constraintTop_toBottomOf="@+id/text_start_pillar_data"
         tools:ignore="DuplicateSpeakableTextCheck" />
 
     <EditText
@@ -69,23 +75,30 @@
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
         android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/center_foot1_y_coordinate"
-        app:layout_constraintTop_toBottomOf="@+id/text_start_pillar_data"
         tools:ignore="DuplicateSpeakableTextCheck" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/second_center_point_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/first_center_point_data"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
         android:id="@+id/foot2_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="10dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/foot2"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/foot1_text" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/center_foot2_y_coordinate"
@@ -101,9 +114,7 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@+id/foot2_text"
-        app:layout_constraintTop_toBottomOf="@+id/center_foot1_y_coordinate" />
+        android:textSize="16sp" />
 
     <EditText
         android:id="@+id/center_foot2_x_coordinate"
@@ -119,23 +130,30 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/center_foot2_y_coordinate"
-        app:layout_constraintTop_toBottomOf="@+id/center_foot1_x_coordinate" />
+        android:textSize="16sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/third_center_point_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/second_center_point_data"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
         android:id="@+id/foot3_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="10dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/foot3"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/foot2_text" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/center_foot3_y_coordinate"
@@ -151,9 +169,7 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@+id/foot3_text"
-        app:layout_constraintTop_toBottomOf="@+id/center_foot2_y_coordinate" />
+        android:textSize="16sp" />
 
     <EditText
         android:id="@+id/center_foot3_x_coordinate"
@@ -169,23 +185,30 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/center_foot3_y_coordinate"
-        app:layout_constraintTop_toBottomOf="@+id/center_foot2_x_coordinate" />
+        android:textSize="16sp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/forth_center_point_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/third_center_point_data"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
         android:id="@+id/foot4_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="10dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/foot4"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/foot3_text" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/center_foot4_y_coordinate"
@@ -201,9 +224,7 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@+id/foot4_text"
-        app:layout_constraintTop_toBottomOf="@+id/center_foot3_y_coordinate" />
+        android:textSize="16sp" />
 
     <EditText
         android:id="@+id/center_foot4_x_coordinate"
@@ -219,32 +240,42 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/center_foot4_y_coordinate"
-        app:layout_constraintTop_toBottomOf="@+id/center_foot3_x_coordinate" />
+        android:textSize="16sp" />
+
+    </LinearLayout>
 
     <TextView
         android:id="@+id/text_distance_new_pillar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="240dp"
+        android:layout_marginTop="30dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/text_distance_of_new_pillar"
         android:textColor="@color/steel_gray"
         android:textSize="17sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintHorizontal_bias="0.495"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_start_pillar_data" />
+        app:layout_constraintTop_toBottomOf="@+id/forth_center_point_data" />
+
+    <LinearLayout
+        android:id="@+id/abscissa_ordinate_linearlayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/text_distance_new_pillar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <EditText
         android:id="@+id/abscissa_distance_of_new_pillar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="60dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
         android:ems="6"
         android:gravity="center"
         android:hint="@string/abscissa"
@@ -253,16 +284,14 @@
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
         android:textSize="16sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_distance_new_pillar"
         android:autofillHints="" />
 
     <EditText
         android:id="@+id/ordinate_distance_of_new_pillar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="60dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="10dp"
         android:ems="6"
         android:gravity="center"
         android:hint="@string/ordinate"
@@ -271,11 +300,8 @@
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
         android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/text_next_prev_pillar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_distance_new_pillar"
-        app:layout_constraintVertical_bias="0.0"
         android:autofillHints="" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/text_next_prev_pillar"
@@ -289,20 +315,29 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/abscissa_distance_of_new_pillar" />
+        app:layout_constraintTop_toBottomOf="@+id/abscissa_ordinate_linearlayout" />
+
+    <LinearLayout
+        android:id="@+id/first_direction_point_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/text_next_prev_pillar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
         android:id="@+id/direction_foot1_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="10dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/foot1"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_next_prev_pillar" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/direction_foot1_y_coordinate"
@@ -318,9 +353,7 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@+id/direction_foot1_text"
-        app:layout_constraintTop_toBottomOf="@+id/text_next_prev_pillar" />
+        android:textSize="16sp" />
 
     <EditText
         android:id="@+id/direction_foot1_x_coordinate"
@@ -336,23 +369,30 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/direction_foot1_y_coordinate"
-        app:layout_constraintTop_toBottomOf="@+id/text_next_prev_pillar" />
+        android:textSize="16sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/second_direction_point_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/first_direction_point_data"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
         android:id="@+id/direction_foot2_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="10dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/foot2"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot1_text" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/direction_foot2_y_coordinate"
@@ -368,9 +408,7 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@+id/direction_foot2_text"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot1_y_coordinate" />
+        android:textSize="16sp" />
 
     <EditText
         android:id="@+id/direction_foot2_x_coordinate"
@@ -386,23 +424,31 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/direction_foot2_y_coordinate"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot1_x_coordinate" />
+        android:textSize="16sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/third_direction_point_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/second_direction_point_data"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
         android:id="@+id/direction_foot3_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="10dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/foot3"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot2_text" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/direction_foot3_y_coordinate"
@@ -418,9 +464,7 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@+id/direction_foot3_text"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot2_y_coordinate" />
+        android:textSize="16sp" />
 
     <EditText
         android:id="@+id/direction_foot3_x_coordinate"
@@ -436,23 +480,31 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/direction_foot3_y_coordinate"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot2_x_coordinate" />
+        android:textSize="16sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/forth_direction_point_data"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+
+        app:layout_constraintTop_toBottomOf="@id/third_direction_point_data"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
     <TextView
         android:id="@+id/direction_foot4_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="10dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/foot4"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot3_text" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/direction_foot4_y_coordinate"
@@ -468,9 +520,7 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintStart_toEndOf="@+id/direction_foot4_text"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot3_y_coordinate" />
+        android:textSize="16sp" />
 
     <EditText
         android:id="@+id/direction_foot4_x_coordinate"
@@ -486,37 +536,32 @@
         android:maxLength="10"
         android:minHeight="10dp"
         android:textColor="@color/steel_gray"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/direction_foot4_y_coordinate"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot3_x_coordinate" />
+        android:textSize="16sp" />
+
+    </LinearLayout>
 
     <Button
         android:id="@+id/btn_send"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="10dp"
         android:text="@string/send"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/direction_foot4_y_coordinate" />
+        app:layout_constraintTop_toBottomOf="@+id/forth_direction_point_data"/>
 
     <CheckBox
         android:id="@+id/calcMirrorCheckBox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
         android:fontFamily="sans-serif-light"
         android:text="@string/calcMirrorCase"
         android:textColor="@color/steel_gray"
         android:textSize="17sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_send"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintTop_toBottomOf="@+id/btn_send"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

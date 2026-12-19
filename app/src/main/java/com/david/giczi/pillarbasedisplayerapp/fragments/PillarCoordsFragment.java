@@ -214,7 +214,7 @@ public class PillarCoordsFragment extends Fragment {
             pointCoordinates.setTextSize(20F);
             pointCoordinates.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
             pointCoordinates.setText(pillarBaseCoordinate.toString());
-            pointCoordinates.setPadding(10, 20, 10, 10 );
+            pointCoordinates.setPadding(0, 20, 10, 10 );
             pointCoordinates.setTextIsSelectable(true);
             pointCoordinates.setMinWidth(500);
             row.addView(pointId);
@@ -226,7 +226,7 @@ public class PillarCoordsFragment extends Fragment {
     private void popupDistanceBetweenPoints() {
         @SuppressLint("InflateParams") ViewGroup container = (ViewGroup) getLayoutInflater()
                 .inflate(R.layout.fragment_distance_between_points, null);
-        PopupWindow distanceWindow = new PopupWindow(container, 1050, 80, true);
+        PopupWindow distanceWindow = new PopupWindow(container, 1050, 70, true);
         distanceWindow.showAtLocation(fragmentCoordsBinding.getRoot(), Gravity.CENTER, 0, 0);
         AzimuthAndDistance distance = new AzimuthAndDistance(startPoint, endPoint);
         String[] startPointIdValues = startPoint.getPointID().split("\\s+");
