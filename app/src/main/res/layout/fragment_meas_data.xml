@@ -313,6 +313,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="30dp"
         android:fontFamily="sans-serif-light"
+        android:gravity="center"
         android:text="@string/set_next_prev_pillar"
         android:textColor="@color/steel_gray"
         android:textSize="17sp"
