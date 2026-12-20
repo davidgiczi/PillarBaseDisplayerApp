@@ -24,6 +24,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.Menu;
@@ -467,7 +468,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         container.findViewById(R.id.ok_button).setEnabled(false);
         service.getItems();
         service.getAllPillarBaseParams();
-        Handler handler = new Handler();
+        Handler handler = new Handler(Looper.getMainLooper());
         handler.postDelayed(() -> {
             ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
                     R.layout.fragment_for_spinners, service.itemList.toArray(new String[0])){
@@ -699,7 +700,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         openingStatisticsSpinner.setSelection(0);
         container.findViewById(R.id.ok_button).setEnabled(false);
         service.getProjectNameSet();
-        new Handler().postDelayed(() -> {
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
             ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
                     R.layout.fragment_for_spinners, service.projectNameSet.toArray(new String[0]));
             adapter.setDropDownViewResource(R.layout.fragment_for_spinners);
@@ -716,7 +717,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 container.findViewById(R.id.ok_button).setEnabled(false);
                 service.getNumberOfBaseOfProject(openingStatisticsSpinner.getSelectedItem().toString());
-                new Handler().postDelayed(() -> {((EditText) container.findViewById(R.id.number_of_project_field))
+                new Handler(Looper.getMainLooper()).postDelayed(() -> {((EditText) container.findViewById(R.id.number_of_project_field))
                         .setText(String.valueOf(service.numberOfBaseOfProject));
                         container.findViewById(R.id.ok_button).setEnabled(true);}
                         , 1000);
@@ -739,7 +740,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             }
             String projectName = openingStatisticsSpinner.getSelectedItem().toString();
             service.getPillarBaseParamsByProjectName(projectName);
-            new Handler().postDelayed(() -> {
+            new Handler(Looper.getMainLooper()).postDelayed(() -> {
             if(  ((CheckBox) container.findViewById(R.id.checkbox_save_statistics)).isChecked() ){
                 service.projectBaseList.sort(new PillarBaseComparator());
                 saveProjectFile(projectName, numberOfBase);

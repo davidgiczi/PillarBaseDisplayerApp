@@ -2,6 +2,7 @@ package com.david.giczi.pillarbasedisplayerapp.fragments;
 
 
 
+import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
@@ -66,9 +67,14 @@ public class StartFragment extends Fragment {
         fragmentStartBinding.startPage.setBackground(backgroundImage);
         DisplayMetrics metrics = getResources().getDisplayMetrics();
         float screenWidthDp = metrics.widthPixels / metrics.density;
-        if( screenWidthDp > 600 ){
+        int orientation = getResources().getConfiguration().orientation;
+        if( screenWidthDp > 600 && orientation == Configuration.ORIENTATION_PORTRAIT){
         fragmentStartBinding.startPage
                 .setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 2300));
+        }
+        else if( screenWidthDp > 600 && orientation == Configuration.ORIENTATION_LANDSCAPE){
+            fragmentStartBinding.startPage
+                    .setLayoutParams(new ViewGroup.LayoutParams(2600, ViewGroup.LayoutParams.MATCH_PARENT));
         }
     }
 

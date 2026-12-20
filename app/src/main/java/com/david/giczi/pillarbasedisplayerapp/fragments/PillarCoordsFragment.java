@@ -6,6 +6,7 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -242,7 +243,7 @@ public class PillarCoordsFragment extends Fragment {
         ((TextView) container.findViewById(R.id.distance_between_points))
                 .setText(String.format(Locale.getDefault(),"%.3fm", distance.calcDistance()));
 
-        Handler handler = new Handler();
+        Handler handler = new Handler(Looper.getMainLooper());
         handler.postDelayed(() -> {
             for (int i = 0; i < MainActivity.PILLAR_BASE_COORDINATES.size(); i++){
             TextView pointId = requireActivity().findViewById(i);

@@ -73,6 +73,7 @@ public class ControlledStkPointFragment extends Fragment {
             deltaDistance.setTextColor(Color.BLACK);
             deltaDistance.setTextSize(20F);
             deltaDistance.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
+            deltaDistance.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
             deltaDistance.setWidth(300);
             deltaDistance.setPadding(30, 20, 10, 20);
             deltaDistance.setText(controlling.getDeltaDistanceData(stkPoint));

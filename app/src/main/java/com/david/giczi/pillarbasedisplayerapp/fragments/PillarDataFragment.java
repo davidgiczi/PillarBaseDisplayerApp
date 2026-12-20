@@ -61,12 +61,12 @@ public class PillarDataFragment extends Fragment {
 
     private void displayPillarLocationData(){
         getParentFragmentManager().setFragmentResultListener("results", this, (requestKey, result) -> {
-            String aveCenterY = Objects.requireNonNull(result.get("aveCenterY")).toString();
-            String aveCenterX = Objects.requireNonNull(result.get("aveCenterX")).toString();
-            String calcCenterX = Objects.requireNonNull(result.get("calcCenterX")).toString();
-            String calcCenterY = Objects.requireNonNull(result.get("calcCenterY")).toString();
-            String measDirectionX = Objects.requireNonNull(result.get("measDirectionX")).toString();
-            String measDirectionY = Objects.requireNonNull(result.get("measDirectionY")).toString();
+            String aveCenterY = Objects.requireNonNull(result.getString("aveCenterY"));
+            String aveCenterX = Objects.requireNonNull(result.getString("aveCenterX"));
+            String calcCenterX = Objects.requireNonNull(result.getString("calcCenterX"));
+            String calcCenterY = Objects.requireNonNull(result.getString("calcCenterY"));
+            String measDirectionX = Objects.requireNonNull(result.getString("measDirectionX"));
+            String measDirectionY = Objects.requireNonNull(result.getString("measDirectionY"));
             if( fragmentDataBinding.inputYCoordinate.getText().toString().isEmpty()  &&
                 fragmentDataBinding.inputXCoordinate.getText().toString().isEmpty()  &&
                 fragmentDataBinding.inputNextPrevYCoordinate.getText().toString().isEmpty() &&

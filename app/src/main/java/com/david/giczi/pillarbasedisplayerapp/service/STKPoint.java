@@ -1,5 +1,7 @@
 package com.david.giczi.pillarbasedisplayerapp.service;
 
+import androidx.annotation.NonNull;
+
 public class STKPoint implements Comparable<STKPoint> {
 
     private int id;
@@ -32,6 +34,7 @@ public class STKPoint implements Comparable<STKPoint> {
         return Integer.compare(this.id, stkPoint.id);
     }
 
+    @NonNull
     @Override
     public String toString() {
         return "STKPoint{" +
